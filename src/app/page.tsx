@@ -18,7 +18,7 @@ export default async function Home() {
   const sessionCookie = cookies().get("session")?.value;
 
   if (!sessionCookie) {
-    redirect("/login");
+    return redirect("/login");
   }
 
   let decodedClaims;
@@ -27,11 +27,11 @@ export default async function Home() {
   } catch (error) {
     console.error("Session cookie verification failed:", error);
     // If verification fails, treat as logged out and redirect
-    redirect("/login");
+    return redirect("/login");
   }
   
   if (!decodedClaims.email_verified) {
-     redirect("/verify-email"); // Or a dedicated page for this
+     return redirect("/verify-email"); // Or a dedicated page for this
   }
 
   const profile = await getProfile(decodedClaims.uid);
@@ -40,7 +40,7 @@ export default async function Home() {
       // This case should ideally not happen for a logged-in user
       // Maybe redirect to a profile-creation page or show an error
       console.error("Profile not found for user:", decodedClaims.uid);
-      redirect("/login");
+      return redirect("/login");
   }
 
   return (
