@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -65,8 +65,12 @@ export function EditProfileSheet({
     mode: "onChange",
   });
 
+  useEffect(() => {
+    form.reset(profile);
+  }, [profile, form]);
+
   async function onSubmit(data: ProfileFormValues) {
-    onProfileUpdate(data);
+    onProfileUpdate({...profile, ...data});
     onOpenChange(false);
     setSuggestedBio("");
     toast({
