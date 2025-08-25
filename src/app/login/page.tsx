@@ -14,6 +14,7 @@ import { auth } from "@/lib/firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { useToast } from "@/hooks/use-toast";
 import Link from 'next/link';
+import { createSession } from "@/lib/actions";
 
 const loginFormSchema = z.object({
   email: z.string().email("Please enter a valid email address."),
@@ -35,7 +36,9 @@ export default function LoginPage() {
 
   async function onSubmit(data: LoginFormValues) {
     try {
-      await signInWithEmailAndPassword(auth, data.email, data.password);
+      const userCredential = await signInWithEmailAndPassword(auth, data.email, data.password);
+      const idToken = await userCredential.user.getIdToken();
+      await createSession(idToken);
       router.push("/");
     } catch (error) {
       console.error("Failed to sign in:", error);

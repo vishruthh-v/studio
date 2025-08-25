@@ -13,6 +13,7 @@ interface ProfileProps {
   profile: UserProfile;
 }
 
+// This is now a Server Component and receives data fetched from the server
 export default function Profile({ profile }: ProfileProps) {
   return (
     <div className="grid w-full max-w-7xl mx-auto gap-8 p-4 md:p-8">
@@ -40,7 +41,7 @@ export default function Profile({ profile }: ProfileProps) {
               <h1 className="text-3xl md:text-4xl font-bold">{profile.name}</h1>
               <p className="mt-2 text-muted-foreground max-w-2xl">{profile.bio}</p>
             </div>
-            {/* Action buttons will be added back in the parent client component */}
+            {/* Action buttons are in the parent client component (ProfilePage) */}
           </div>
         </CardContent>
       </Card>

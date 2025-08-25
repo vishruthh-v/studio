@@ -7,43 +7,34 @@ import { Button } from "@/components/ui/button";
 import { Edit, Share2, Download, LogOut } from "lucide-react";
 import { EditProfileSheet } from "@/components/edit-profile-sheet";
 import { useToast } from "@/hooks/use-toast";
-import { auth, db } from "@/lib/firebase";
-import { doc, getDoc, setDoc } from "firebase/firestore";
-import { useAuthState } from "react-firebase-hooks/auth";
-import { Skeleton } from "@/components/ui/skeleton";
-import { signOut } from "firebase/auth";
+import { db } from "@/lib/firebase";
+import { doc, setDoc } from "firebase/firestore";
 import { useRouter } from "next/navigation";
 import Profile from "@/components/profile";
+import { signOut } from "@/lib/actions";
 
-export default function ProfilePage() {
-  const [user, loading] = useAuthState(auth);
-  const [profile, setProfile] = useState<UserProfile | null>(null);
+interface ProfilePageProps {
+  initialProfile: UserProfile;
+  uid: string;
+}
+
+export default function ProfilePage({ initialProfile, uid }: ProfilePageProps) {
+  const [profile, setProfile] = useState<UserProfile>(initialProfile);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
 
-
+  // The profile is now passed from the server, so no need for client-side fetching.
+  // The state is kept to handle optimistic updates from the Edit Profile sheet.
   useEffect(() => {
-    if (user) {
-      const fetchProfile = async () => {
-        const docRef = doc(db, "users", user.uid);
-        const docSnap = await getDoc(docRef);
-        if (docSnap.exists()) {
-          setProfile(docSnap.data() as UserProfile);
-        } else {
-          console.log("No such document!");
-        }
-      };
-      fetchProfile();
-    }
-  }, [user]);
+    setProfile(initialProfile);
+  }, [initialProfile]);
+
 
   const handleProfileUpdate = async (newProfile: UserProfile) => {
-    if (user) {
-      const docRef = doc(db, "users", user.uid);
-      await setDoc(docRef, newProfile, { merge: true });
-      setProfile(newProfile);
-    }
+    const docRef = doc(db, "users", uid);
+    await setDoc(docRef, newProfile, { merge: true });
+    setProfile(newProfile); // Optimistic update
   };
 
   const handleShare = () => {
@@ -62,30 +53,9 @@ export default function ProfilePage() {
   }
 
   const handleLogout = async () => {
-    await signOut(auth);
+    await signOut();
     router.push('/login');
   };
-
-  if (loading || !profile) {
-     return (
-      <main className="flex flex-1 flex-col p-4 md:p-6">
-        <div className="mx-auto grid w-full max-w-7xl gap-12">
-          <Skeleton className="h-80 w-full rounded-none" />
-          <Skeleton className="h-96 w-full rounded-none" />
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="md:col-span-2 space-y-8">
-              <Skeleton className="h-64 w-full rounded-2xl" />
-              <Skeleton className="h-64 w-full rounded-2xl" />
-            </div>
-            <div className="space-y-8">
-              <Skeleton className="h-48 w-full rounded-2xl" />
-              <Skeleton className="h-96 w-full rounded-2xl" />
-            </div>
-          </div>
-        </div>
-      </main>
-    );
-  }
 
   return (
     <>
@@ -112,6 +82,9 @@ export default function ProfilePage() {
           </Button>
         </div>
       </div>
+      {/* Profile is a server component, but since its content is static,
+      it's fine to render it inside a client component here.
+      The data is passed down as a prop from the parent server component (Home page) */}
       <Profile profile={profile} />
     </>
   );
