@@ -16,6 +16,9 @@ export async function suggestBio(input: SuggestBioInput) {
 
 export async function createSession(idToken: string) {
   const auth = getAuth();
+  if (!auth) {
+    throw new Error("Firebase Admin SDK not initialized. Check server configuration.");
+  }
   // Set session cookie
   const expiresIn = 60 * 60 * 24 * 5 * 1000; // 5 days
   const sessionCookie = await auth.createSessionCookie(idToken, { expiresIn });
@@ -26,7 +29,7 @@ export async function createSession(idToken: string) {
 export async function signOut() {
   const auth = getAuth();
   const sessionCookie = cookies().get("session")?.value;
-  if (sessionCookie) {
+  if (sessionCookie && auth) {
     try {
       const decodedClaims = await auth.verifySessionCookie(sessionCookie);
       if (decodedClaims) {
