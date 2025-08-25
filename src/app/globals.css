@@ -72,6 +72,6 @@
 
 @layer components {
   .glass-effect {
-    @apply bg-card/30 backdrop-blur-xl border border-border/20;
+    @apply bg-card/5 backdrop-blur-xl border border-border/10;
   }
 }

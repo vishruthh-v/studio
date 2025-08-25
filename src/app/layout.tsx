@@ -29,7 +29,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <div className="flex min-h-screen w-full flex-col">
-            <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/30 px-4 backdrop-blur-xl md:px-6">
+            <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/5 px-4 backdrop-blur-xl md:px-6">
               <nav className="flex w-full items-center gap-4">
                 <div className="flex items-center gap-4 ml-auto">
                   <Link href="/" className="text-sm font-medium hover:underline underline-offset-4">
