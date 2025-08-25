@@ -102,3 +102,27 @@
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--primary) / 0.8);
 }
+
+.crown-animation {
+  animation: crown-fall 1.5s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes crown-fall {
+  0% {
+    transform: translateY(-200%) translateX(-50%) rotate(-30deg) scale(0);
+    opacity: 0;
+    left: 50%;
+  }
+  50% {
+    transform: translateY(-150%) translateX(-50%) rotate(15deg) scale(1.2);
+    opacity: 1;
+    left: 50%;
+  }
+  100% {
+    transform: translateY(-50%) translateX(-50%) rotate(0deg) scale(1);
+    top: 0;
+    left: 50%;
+    opacity: 1;
+  }
+}
