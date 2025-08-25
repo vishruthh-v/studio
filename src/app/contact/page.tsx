@@ -40,11 +40,11 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="flex flex-1 items-center justify-center p-4 md:p-8 bg-muted/20">
+    <main className="flex flex-1 items-center justify-center p-4 md:p-8">
       <div className="w-full max-w-4xl mx-auto">
-        <Card className="shadow-2xl rounded-2xl overflow-hidden">
+        <Card className="shadow-2xl rounded-2xl overflow-hidden glass-effect">
           <div className="grid md:grid-cols-2">
-            <div className="p-8 bg-background">
+            <div className="p-8 bg-background/80">
               <h2 className="text-3xl font-bold mb-2">Get in Touch</h2>
               <p className="text-muted-foreground mb-8">
                 Have a question or want to work together? Fill out the form or contact me via the details below.

@@ -43,7 +43,7 @@ export default function Home() {
   }
 
   return (
-    <main className="flex flex-1 flex-col p-4 md:p-8">
+    <main className="flex flex-1 flex-col">
       <ProfilePage />
     </main>
   );
