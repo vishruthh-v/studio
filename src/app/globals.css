@@ -65,29 +65,50 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-image: linear-gradient(to bottom right, hsl(var(--primary)/0.1), hsl(var(--accent)/0.05), hsl(var(--secondary)/0.1));
-    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  @keyframes background-pan {
+    0% {
+      background-position: 0% 0%;
+    }
+    50% {
+      background-position: 100% 100%;
+    }
+    100% {
+      background-position: 0% 0%;
+    }
   }
 
-  /* Custom Scrollbar */
-  ::-webkit-scrollbar {
-    width: 2px;
-    height: 2px;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: hsl(var(--border));
-    border-radius: 1px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--primary) / 0.8);
+  .animated-gradient {
+    background-size: 400% 400%;
+    background-image: linear-gradient(to bottom right, hsl(var(--primary)/0.1), hsl(var(--accent)/0.05), hsl(var(--secondary)/0.1), hsl(var(--primary)/0.1));
+    animation: background-pan 25s ease-in-out infinite;
   }
 }
 
 @layer components {
   .glass-effect {
-    @apply bg-card/60 backdrop-blur-2xl border border-border/20;
+    @apply bg-card/60 backdrop-blur-2xl border border-border/20 transition-all duration-500;
   }
+  .glass-effect:hover {
+    @apply transform scale-[1.02] border-primary/30 shadow-2xl;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 1px;
+  height: 1px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 1px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.8);
 }

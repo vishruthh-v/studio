@@ -23,8 +23,8 @@ export default function Home() {
 
   if (!isClient || !isAuthenticated) {
     return (
-      <main className="flex flex-1 flex-col">
-        <div className="mx-auto grid w-full gap-12">
+      <main className="flex flex-1 flex-col p-4 md:p-8">
+        <div className="mx-auto grid w-full max-w-7xl gap-12">
           <Skeleton className="h-80 w-full rounded-none" />
           <Skeleton className="h-96 w-full rounded-none" />
           <div className="grid md:grid-cols-3 gap-8">
@@ -43,7 +43,7 @@ export default function Home() {
   }
 
   return (
-    <main className="flex flex-1 flex-col">
+    <main className="flex flex-1 flex-col p-4 md:p-8">
       <ProfilePage />
     </main>
   );
