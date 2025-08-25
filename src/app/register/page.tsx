@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { UserPlus } from "lucide-react";
 import { auth, db } from "@/lib/firebase";
+import { FirebaseError } from "firebase/app";
 import { createUserWithEmailAndPassword, sendEmailVerification } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
@@ -74,10 +75,14 @@ export default function RegisterPage() {
       router.push("/verify-email");
     } catch (error) {
       console.error("Failed to register:", error);
+      let description = "An unexpected error occurred. Please try again.";
+      if (error instanceof FirebaseError && error.code === 'auth/email-already-in-use') {
+        description = "This email is already registered. Please sign in instead.";
+      }
       toast({
         variant: "destructive",
         title: "Registration Failed",
-        description: "This email might already be in use. Please try another.",
+        description,
       });
     }
   }
