@@ -4,7 +4,6 @@ import { auth, db } from "@/lib/firebase-admin"; // Using admin SDK for server-s
 import { cookies } from "next/headers";
 import ProfilePage from "@/components/profile-page";
 import type { UserProfile } from "@/lib/types";
-import * as admin from 'firebase-admin';
 
 async function getProfile(uid: string): Promise<UserProfile | null> {
     const docRef = db.collection("users").doc(uid);
@@ -16,10 +15,6 @@ async function getProfile(uid: string): Promise<UserProfile | null> {
 }
 
 export default async function Home() {
-  if (!admin.apps.length) {
-    admin.initializeApp();
-  }
-  
   const sessionCookie = cookies().get("session")?.value;
 
   if (!sessionCookie) {

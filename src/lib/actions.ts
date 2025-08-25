@@ -5,7 +5,7 @@ import { suggestBio as suggestBioFlow } from "@/ai/flows/suggest-bio";
 import type { SuggestBioInput } from "@/ai/flows/suggest-bio";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import * as admin from 'firebase-admin';
+import { auth } from '@/lib/firebase-admin';
 
 
 export async function suggestBio(input: SuggestBioInput) {
@@ -15,16 +15,21 @@ export async function suggestBio(input: SuggestBioInput) {
 }
 
 export async function createSession(idToken: string) {
-  if (!admin.apps.length) {
-    admin.initializeApp();
-  }
   // Set session cookie
   const expiresIn = 60 * 60 * 24 * 5 * 1000; // 5 days
-  cookies().set("session", idToken, { maxAge: expiresIn, httpOnly: true, secure: true });
+  const sessionCookie = await auth.createSessionCookie(idToken, { expiresIn });
+  cookies().set("session", sessionCookie, { maxAge: expiresIn, httpOnly: true, secure: true });
 }
 
 
 export async function signOut() {
+  const sessionCookie = cookies().get("session")?.value;
+  if (sessionCookie) {
+    const decodedClaims = await auth.verifySessionCookie(sessionCookie).catch(() => null);
+    if (decodedClaims) {
+      await auth.revokeRefreshTokens(decodedClaims.sub);
+    }
+  }
   cookies().delete('session');
   redirect('/login');
 }
