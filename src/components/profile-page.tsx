@@ -5,17 +5,48 @@ import { useState } from "react";
 import type { UserProfile } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Edit, Share2, Download } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Edit, Share2, Download, Briefcase, GraduationCap, Building } from "lucide-react";
 import { EditProfileSheet } from "@/components/edit-profile-sheet";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
+import { Badge } from "@/components/ui/badge";
 
 const initialProfile: UserProfile = {
   name: "Alex Doe",
   bio: "UI/UX Designer & Frontend Developer. Passionate about creating beautiful, functional, and user-centered digital experiences. Let's connect!",
   avatarUrl: "https://placehold.co/128x128.png",
 };
+
+const experience = [
+    {
+        role: "Senior UI/UX Designer",
+        company: "Tech Solutions Inc.",
+        period: "2020 - Present",
+        description: "Led the design of a new flagship product, resulting in a 25% increase in user engagement. Collaborated with cross-functional teams to deliver high-quality design solutions."
+    },
+    {
+        role: "Frontend Developer",
+        company: "Innovate Co.",
+        period: "2018 - 2020",
+        description: "Developed and maintained responsive websites and web applications using modern frontend technologies."
+    }
+]
+
+const education = [
+    {
+        institution: "University of Design",
+        degree: "Master of Arts in Interaction Design",
+        period: "2016 - 2018"
+    },
+    {
+        institution: "State University",
+        degree: "Bachelor of Science in Computer Science",
+        period: "2012 - 2016"
+    }
+]
+
+const skills = ["UI/UX Design", "Figma", "React", "Next.js", "Tailwind CSS", "TypeScript", "Prototyping", "User Research"];
 
 export default function ProfilePage() {
   const [profile, setProfile] = useState<UserProfile>(initialProfile);
@@ -31,8 +62,6 @@ export default function ProfilePage() {
   };
 
   const handleDownloadResume = () => {
-    // In a real application, you would link to your actual resume file.
-    // For this example, we'll just show a toast.
     toast({
         title: "Resume Download",
         description: "Your resume would start downloading now.",
@@ -60,12 +89,12 @@ export default function ProfilePage() {
         </div>
         
         <CardContent className="pt-20 p-8">
-          <div className="flex justify-between items-start">
-            <div>
+          <div className="flex flex-col md:flex-row justify-between items-start">
+            <div className="mb-4 md:mb-0">
               <h1 className="text-3xl font-bold">{profile.name}</h1>
               <p className="mt-2 text-muted-foreground max-w-lg">{profile.bio}</p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex gap-2 flex-shrink-0">
               <EditProfileSheet
                 profile={profile}
                 onProfileUpdate={setProfile}
@@ -86,6 +115,70 @@ export default function ProfilePage() {
           </div>
         </CardContent>
       </Card>
+
+      <div className="grid md:grid-cols-3 gap-8">
+        <div className="md:col-span-2 space-y-8">
+            <Card className="shadow-lg rounded-2xl">
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-2xl"><Briefcase /> Experience</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <div className="space-y-6">
+                        {experience.map((exp, index) => (
+                            <div key={index} className="flex gap-4">
+                                <div className="bg-primary/10 p-3 rounded-full h-fit">
+                                    <Building className="h-6 w-6 text-primary" />
+                                </div>
+                                <div>
+                                    <h3 className="font-bold text-lg">{exp.role}</h3>
+                                    <p className="font-semibold">{exp.company}</p>
+                                    <p className="text-sm text-muted-foreground">{exp.period}</p>
+                                    <p className="mt-2">{exp.description}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </CardContent>
+            </Card>
+
+            <Card className="shadow-lg rounded-2xl">
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-2xl"><GraduationCap /> Education</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <div className="space-y-6">
+                        {education.map((edu, index) => (
+                            <div key={index} className="flex gap-4">
+                               <div className="bg-primary/10 p-3 rounded-full h-fit">
+                                    <GraduationCap className="h-6 w-6 text-primary" />
+                                </div>
+                                <div>
+                                    <h3 className="font-bold text-lg">{edu.institution}</h3>
+                                    <p className="font-semibold">{edu.degree}</p>
+                                    <p className="text-sm text-muted-foreground">{edu.period}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </CardContent>
+            </Card>
+        </div>
+
+        <div className="space-y-8">
+            <Card className="shadow-lg rounded-2xl">
+                <CardHeader>
+                    <CardTitle className="text-2xl">Skills</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <div className="flex flex-wrap gap-2">
+                        {skills.map(skill => (
+                            <Badge key={skill} variant="secondary" className="text-sm py-1 px-3 rounded-full">{skill}</Badge>
+                        ))}
+                    </div>
+                </CardContent>
+            </Card>
+        </div>
+      </div>
     </div>
   );
 }
