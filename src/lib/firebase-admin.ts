@@ -1,23 +1,24 @@
 
 import * as admin from 'firebase-admin';
-import { applicationDefault } from 'firebase-admin/app';
-
-const getDb = () => {
-  if (!admin.apps.length) {
-    admin.initializeApp({
-      credential: applicationDefault(),
-    });
-  }
-  return admin.firestore();
-};
 
 const getAuth = () => {
   if (!admin.apps.length) {
+    const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT!);
     admin.initializeApp({
-      credential: applicationDefault(),
+      credential: admin.credential.cert(serviceAccount),
     });
   }
   return admin.auth();
+};
+
+const getDb = () => {
+  if (!admin.apps.length) {
+    const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT!);
+    admin.initializeApp({
+      credential: admin.credential.cert(serviceAccount),
+    });
+  }
+  return admin.firestore();
 };
 
 export { getAuth, getDb };
