@@ -6,12 +6,13 @@ import type { UserProfile } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Edit, Share2, Download, Briefcase, GraduationCap, Building } from "lucide-react";
+import { Edit, Share2, Download, Briefcase, GraduationCap, Building, Mail, ArrowRight } from "lucide-react";
 import { EditProfileSheet } from "@/components/edit-profile-sheet";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { ActivityFeed } from "@/components/activity-feed";
+import Link from "next/link";
 
 const initialProfile: UserProfile = {
   name: "Vishruth H V",
@@ -89,7 +90,7 @@ export default function ProfilePage() {
           </div>
         </div>
         
-        <CardContent className="pt-16 md:pt-20 p-6 md:p-8">
+        <CardContent className="pt-16 md:pt-20">
           <div className="flex flex-col md:flex-row justify-between items-start gap-4">
             <div className="flex-grow">
               <h1 className="text-3xl md:text-4xl font-bold">{profile.name}</h1>
@@ -117,7 +118,7 @@ export default function ProfilePage() {
         </CardContent>
       </Card>
 
-      <div className="grid md:grid-cols-3 gap-8 px-4 md:px-8">
+      <div className="grid md:grid-cols-3 gap-8">
         <div className="md:col-span-2 space-y-8">
             <Card className="shadow-lg rounded-2xl glass-effect transition-all duration-300 hover:shadow-2xl hover:border-primary/20">
                 <CardHeader>
@@ -177,6 +178,23 @@ export default function ProfilePage() {
                         ))}
                     </div>
                 </CardContent>
+            </Card>
+            <Card className="shadow-lg rounded-2xl glass-effect transition-all duration-300 hover:shadow-2xl hover:border-primary/20">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-3 text-2xl font-bold">
+                  <Mail className="w-7 h-7" /> Contact Me
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground mb-4">
+                  I'm always open to discussing new projects or opportunities.
+                </p>
+                <Button asChild>
+                  <Link href="/contact">
+                    Get in Touch <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </CardContent>
             </Card>
             <ActivityFeed />
         </div>
