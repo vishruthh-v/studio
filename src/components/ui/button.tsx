@@ -54,18 +54,38 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       }
     }
 
+    const children = (
+      <>
+        {props.children}
+        {isCrowned && (
+          <Crown className="crown-animation absolute text-primary w-5 h-5" />
+        )}
+      </>
+    )
+
+    if (asChild) {
+      return (
+        <Slot
+          className={cn(buttonVariants({ variant, size, className }))}
+          ref={ref}
+          onClick={handleClick}
+          {...props}
+        >
+          {children}
+        </Slot>
+      )
+    }
+
+
     return (
-      <Comp
+      <button
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
         onClick={handleClick}
         {...props}
       >
-        {props.children}
-        {isCrowned && (
-          <Crown className="crown-animation absolute text-primary w-5 h-5" />
-        )}
-      </Comp>
+        {children}
+      </button>
     )
   }
 )
