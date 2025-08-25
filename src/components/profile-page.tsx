@@ -13,7 +13,7 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 
 const initialProfile: UserProfile = {
-  name: "Alex Doe",
+  name: "Vishruth H V",
   bio: "UI/UX Designer & Frontend Developer. Passionate about creating beautiful, functional, and user-centered digital experiences. Let's connect!",
   avatarUrl: "https://placehold.co/128x128.png",
 };
@@ -83,7 +83,7 @@ export default function ProfilePage() {
           <div className="absolute top-24 left-10">
             <Avatar className="h-32 w-32 border-4 border-background">
               <AvatarImage src={profile.avatarUrl} alt={profile.name} data-ai-hint="profile picture" />
-              <AvatarFallback>{profile.name.charAt(0)}</AvatarFallback>
+              <AvatarFallback>{profile.name.substring(0, 2)}</AvatarFallback>
             </Avatar>
           </div>
         </div>

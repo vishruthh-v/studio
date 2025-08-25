@@ -56,8 +56,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="font-semibold text-lg">Email</p>
-                    <a href="mailto:alex.doe@example.com" className="text-muted-foreground hover:text-primary transition-colors">
-                      alex.doe@example.com
+                    <a href="mailto:vishruth.hv@example.com" className="text-muted-foreground hover:text-primary transition-colors">
+                      vishruth.hv@example.com
                     </a>
                   </div>
                 </div>
@@ -77,7 +77,7 @@ export default function ContactPage() {
                   <div>
                     <p className="font-semibold text-lg">LinkedIn</p>
                     <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                      linkedin.com/in/alexdoe
+                      linkedin.com/in/vishruthhv
                     </a>
                   </div>
                 </div>
@@ -88,7 +88,7 @@ export default function ContactPage() {
                   <div>
                     <p className="font-semibold text-lg">GitHub</p>
                     <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                      github.com/alexdoe
+                      github.com/vishruthhv
                     </a>
                   </div>
                 </div>
@@ -104,7 +104,7 @@ export default function ContactPage() {
                       <FormItem>
                         <FormLabel>Full Name</FormLabel>
                         <FormControl>
-                          <Input placeholder="Alex Doe" {...field} />
+                          <Input placeholder="Vishruth H V" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -117,7 +117,7 @@ export default function ContactPage() {
                       <FormItem>
                         <FormLabel>Email Address</FormLabel>
                         <FormControl>
-                          <Input placeholder="alex.doe@example.com" {...field} />
+                          <Input placeholder="vishruth.hv@example.com" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>

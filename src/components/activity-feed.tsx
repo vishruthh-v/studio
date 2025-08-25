@@ -40,7 +40,7 @@ export function ActivityFeed() {
                 <div className="flex items-start gap-4">
                     <Avatar className="h-10 w-10 border">
                         <AvatarImage src="https://placehold.co/40x40.png" alt="User Avatar" data-ai-hint={activity.dataAiHint}/>
-                        <AvatarFallback>AD</AvatarFallback>
+                        <AvatarFallback>VH</AvatarFallback>
                     </Avatar>
                     <div className="flex-1">
                         <CardTitle className="text-base font-medium">{activity.title}</CardTitle>
