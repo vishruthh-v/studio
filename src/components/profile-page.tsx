@@ -11,7 +11,6 @@ import { EditProfileSheet } from "@/components/edit-profile-sheet";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
-import { ProjectGallery } from "@/components/project-gallery";
 import { ActivityFeed } from "@/components/activity-feed";
 
 const initialProfile: UserProfile = {
@@ -117,10 +116,6 @@ export default function ProfilePage() {
           </div>
         </CardContent>
       </Card>
-
-      <div className="w-full">
-        <ProjectGallery />
-      </div>
 
       <div className="grid md:grid-cols-3 gap-8">
         <div className="md:col-span-2 space-y-8">
