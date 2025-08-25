@@ -54,28 +54,19 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       }
     }
 
-    const children = (
-      <>
-        {props.children}
-        {isCrowned && (
-          <Crown className="crown-animation absolute text-primary w-5 h-5" />
-        )}
-      </>
-    )
-
     if (asChild) {
+      // When `asChild` is true, we can't inject the crown as a sibling.
+      // We'll pass the children through directly. The animation will only
+      // apply to standard buttons.
       return (
         <Slot
           className={cn(buttonVariants({ variant, size, className }))}
           ref={ref}
           onClick={handleClick}
           {...props}
-        >
-          {children}
-        </Slot>
-      )
+        />
+      );
     }
-
 
     return (
       <button
@@ -84,7 +75,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         onClick={handleClick}
         {...props}
       >
-        {children}
+        {props.children}
+        {isCrowned && (
+          <Crown className="crown-animation absolute text-primary w-5 h-5" />
+        )}
       </button>
     )
   }
