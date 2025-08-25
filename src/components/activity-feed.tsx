@@ -31,7 +31,7 @@ const activities = [
 
 export function ActivityFeed() {
   return (
-    <Card className="shadow-lg rounded-2xl glass-effect transition-all duration-300 hover:shadow-2xl hover:border-primary/20">
+    <Card className="glass-effect">
         <CardHeader>
             <CardTitle className="text-2xl font-bold">Recent Activity</CardTitle>
         </CardHeader>

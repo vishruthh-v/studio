@@ -72,7 +72,7 @@ export default function ProfilePage() {
 
   return (
     <div className="grid w-full max-w-7xl mx-auto gap-8 p-4 md:p-8">
-      <Card className="overflow-hidden shadow-xl rounded-2xl glass-effect">
+      <Card className="overflow-hidden shadow-xl glass-effect">
         <div className="relative">
           <Image
             src="https://placehold.co/1600x400.png"
@@ -120,7 +120,7 @@ export default function ProfilePage() {
 
       <div className="grid md:grid-cols-3 gap-8">
         <div className="md:col-span-2 space-y-8">
-            <Card className="shadow-lg rounded-2xl glass-effect">
+            <Card className="glass-effect">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-3 text-2xl font-bold"><Briefcase className="w-7 h-7" /> Professional Experience</CardTitle>
                 </CardHeader>
@@ -143,7 +143,7 @@ export default function ProfilePage() {
                 </CardContent>
             </Card>
 
-            <Card className="shadow-lg rounded-2xl glass-effect">
+            <Card className="glass-effect">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-3 text-2xl font-bold"><GraduationCap className="w-7 h-7" /> Education</CardTitle>
                 </CardHeader>
@@ -167,7 +167,7 @@ export default function ProfilePage() {
         </div>
 
         <div className="space-y-8">
-            <Card className="shadow-lg rounded-2xl glass-effect">
+            <Card className="glass-effect">
                 <CardHeader>
                     <CardTitle className="text-2xl font-bold">Skills & Expertise</CardTitle>
                 </CardHeader>
@@ -179,7 +179,7 @@ export default function ProfilePage() {
                     </div>
                 </CardContent>
             </Card>
-            <Card className="shadow-lg rounded-2xl glass-effect">
+            <Card className="glass-effect">
               <CardHeader>
                 <CardTitle className="flex items-center gap-3 text-2xl font-bold">
                   <Mail className="w-7 h-7" /> Contact Me

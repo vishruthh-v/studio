@@ -34,8 +34,8 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex flex-1 items-center justify-center p-4 md:p-8 bg-muted/20">
-      <Card className="w-full max-w-sm shadow-2xl rounded-2xl glass-effect">
+    <main className="flex flex-1 items-center justify-center p-4 md:p-8">
+      <Card className="w-full max-w-sm glass-effect">
         <CardHeader className="text-center">
           <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit mb-4">
             <User className="h-8 w-8 text-primary" />

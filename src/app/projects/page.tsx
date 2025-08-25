@@ -68,7 +68,7 @@ export default function ProjectsPage() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, index) => (
-            <Card key={index} className="shadow-lg rounded-2xl glass-effect flex flex-col">
+            <Card key={index} className="glass-effect flex flex-col">
               <CardHeader>
                 <div className="relative aspect-video rounded-lg overflow-hidden mb-4">
                     <Image
