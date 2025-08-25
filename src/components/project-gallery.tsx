@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
@@ -36,12 +37,20 @@ const projects = [
     tags: ["Gatsby", "Contentful", "A/B Testing"],
     dataAiHint: "saas startup website",
   },
+    {
+    id: 5,
+    title: "AI-Powered Chatbot",
+    description: "A smart chatbot that improves customer support response times by 40%.",
+    imageUrl: "https://placehold.co/600x400.png",
+    tags: ["Genkit", "Dialogflow", "Node.js"],
+    dataAiHint: "ai chatbot interface",
+  },
 ];
 
 export function ProjectGallery() {
   return (
-    <div className="space-y-8">
-      <h2 className="text-3xl font-bold text-center">My Work</h2>
+    <div className="w-full space-y-8">
+      <h2 className="text-3xl font-bold text-center">Featured Projects</h2>
       <Carousel
         opts={{
           align: "start",
@@ -53,8 +62,8 @@ export function ProjectGallery() {
           {projects.map((project) => (
             <CarouselItem key={project.id} className="md:basis-1/2 lg:basis-1/3">
               <div className="p-1">
-                <Card className="overflow-hidden group shadow-lg rounded-2xl">
-                  <CardContent className="p-0">
+                <Card className="overflow-hidden group shadow-lg rounded-2xl glass-effect h-full flex flex-col">
+                  <CardContent className="p-0 flex flex-col flex-grow">
                     <div className="relative h-56">
                        <Image
                         src={project.imageUrl}
@@ -64,10 +73,10 @@ export function ProjectGallery() {
                         data-ai-hint={project.dataAiHint}
                       />
                     </div>
-                    <div className="p-6">
+                    <div className="p-6 flex flex-col flex-grow">
                       <h3 className="text-xl font-bold mb-2">{project.title}</h3>
-                      <p className="text-muted-foreground mb-4 h-12">{project.description}</p>
-                      <div className="flex flex-wrap gap-2">
+                      <p className="text-muted-foreground mb-4 h-12 flex-grow">{project.description}</p>
+                      <div className="flex flex-wrap gap-2 mt-auto">
                         {project.tags.map((tag) => (
                           <Badge key={tag} variant="secondary">{tag}</Badge>
                         ))}

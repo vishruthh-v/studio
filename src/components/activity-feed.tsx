@@ -31,30 +31,28 @@ const activities = [
 
 export function ActivityFeed() {
   return (
-    <div className="space-y-8">
-      <h2 className="text-2xl font-bold">Recent Activity</h2>
-      <div className="space-y-4">
-        {activities.map((activity) => (
-          <Card key={activity.id} className="shadow-sm">
-            <CardHeader>
-                <div className="flex items-start gap-4">
-                    <Avatar className="h-10 w-10 border">
-                        <AvatarImage src="https://placehold.co/40x40.png" alt="User Avatar" data-ai-hint={activity.dataAiHint}/>
-                        <AvatarFallback>VH</AvatarFallback>
-                    </Avatar>
-                    <div className="flex-1">
-                        <CardTitle className="text-base font-medium">{activity.title}</CardTitle>
-                        <CardDescription>{activity.timestamp}</CardDescription>
+    <Card className="shadow-lg rounded-2xl glass-effect">
+        <CardHeader>
+            <CardTitle className="text-2xl font-bold">Recent Activity</CardTitle>
+        </CardHeader>
+        <CardContent>
+            <div className="space-y-6">
+                {activities.map((activity) => (
+                    <div key={activity.id} className="flex items-start gap-4">
+                        <Avatar className="h-10 w-10 border">
+                            <AvatarImage src="https://placehold.co/40x40.png" alt="User Avatar" data-ai-hint={activity.dataAiHint}/>
+                            <AvatarFallback>VH</AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1">
+                            <p className="font-semibold text-sm">{activity.title}</p>
+                            <p className="text-xs text-muted-foreground">{activity.timestamp}</p>
+                            <p className="text-sm text-muted-foreground mt-1">{activity.description}</p>
+                             <a href={activity.link} className="text-xs font-semibold text-primary hover:underline mt-1 inline-block">View Details</a>
+                        </div>
                     </div>
-                </div>
-            </CardHeader>
-            <CardContent>
-                <p className="text-muted-foreground">{activity.description}</p>
-                <a href={activity.link} className="text-sm font-semibold text-primary hover:underline mt-2 inline-block">View Details</a>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-    </div>
+                ))}
+            </div>
+        </CardContent>
+    </Card>
   );
 }

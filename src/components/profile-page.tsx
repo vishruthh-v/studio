@@ -11,6 +11,8 @@ import { EditProfileSheet } from "@/components/edit-profile-sheet";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
+import { ProjectGallery } from "@/components/project-gallery";
+import { ActivityFeed } from "@/components/activity-feed";
 
 const initialProfile: UserProfile = {
   name: "Vishruth H V",
@@ -69,32 +71,32 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-5xl gap-12">
-      <Card className="overflow-hidden shadow-xl rounded-2xl">
+    <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 md:px-6">
+      <Card className="overflow-hidden shadow-xl rounded-2xl glass-effect">
         <div className="relative">
           <Image
-            src="https://placehold.co/1200x400.png"
+            src="https://placehold.co/1600x400.png"
             alt="Cover image"
-            width={1200}
+            width={1600}
             height={400}
-            className="w-full h-48 object-cover"
+            className="w-full h-48 md:h-64 object-cover"
             data-ai-hint="abstract background"
           />
-          <div className="absolute top-24 left-10">
-            <Avatar className="h-32 w-32 border-4 border-background">
+          <div className="absolute top-24 md:top-40 left-6 md:left-10">
+            <Avatar className="h-24 w-24 md:h-32 md:w-32 border-4 border-background">
               <AvatarImage src={profile.avatarUrl} alt={profile.name} data-ai-hint="profile picture" />
               <AvatarFallback>{profile.name.substring(0, 2)}</AvatarFallback>
             </Avatar>
           </div>
         </div>
         
-        <CardContent className="pt-20 p-8">
-          <div className="flex flex-col md:flex-row justify-between items-start">
-            <div className="mb-4 md:mb-0">
-              <h1 className="text-3xl font-bold">{profile.name}</h1>
-              <p className="mt-2 text-muted-foreground max-w-lg">{profile.bio}</p>
+        <CardContent className="pt-16 md:pt-20 p-6 md:p-8">
+          <div className="flex flex-col md:flex-row justify-between items-start gap-4">
+            <div className="flex-grow">
+              <h1 className="text-3xl md:text-4xl font-bold">{profile.name}</h1>
+              <p className="mt-2 text-muted-foreground max-w-2xl">{profile.bio}</p>
             </div>
-            <div className="flex gap-2 flex-shrink-0">
+            <div className="flex gap-2 flex-shrink-0 mt-4 md:mt-0">
               <EditProfileSheet
                 profile={profile}
                 onProfileUpdate={setProfile}
@@ -116,11 +118,15 @@ export default function ProfilePage() {
         </CardContent>
       </Card>
 
+      <div className="w-full">
+        <ProjectGallery />
+      </div>
+
       <div className="grid md:grid-cols-3 gap-8">
         <div className="md:col-span-2 space-y-8">
-            <Card className="shadow-lg rounded-2xl">
+            <Card className="shadow-lg rounded-2xl glass-effect">
                 <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-2xl"><Briefcase /> Experience</CardTitle>
+                    <CardTitle className="flex items-center gap-3 text-2xl font-bold"><Briefcase className="w-7 h-7" /> Professional Experience</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <div className="space-y-6">
@@ -131,9 +137,9 @@ export default function ProfilePage() {
                                 </div>
                                 <div>
                                     <h3 className="font-bold text-lg">{exp.role}</h3>
-                                    <p className="font-semibold">{exp.company}</p>
+                                    <p className="font-semibold text-primary/90">{exp.company}</p>
                                     <p className="text-sm text-muted-foreground">{exp.period}</p>
-                                    <p className="mt-2">{exp.description}</p>
+                                    <p className="mt-2 text-muted-foreground">{exp.description}</p>
                                 </div>
                             </div>
                         ))}
@@ -141,9 +147,9 @@ export default function ProfilePage() {
                 </CardContent>
             </Card>
 
-            <Card className="shadow-lg rounded-2xl">
+            <Card className="shadow-lg rounded-2xl glass-effect">
                 <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-2xl"><GraduationCap /> Education</CardTitle>
+                    <CardTitle className="flex items-center gap-3 text-2xl font-bold"><GraduationCap className="w-7 h-7" /> Education</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <div className="space-y-6">
@@ -154,7 +160,7 @@ export default function ProfilePage() {
                                 </div>
                                 <div>
                                     <h3 className="font-bold text-lg">{edu.institution}</h3>
-                                    <p className="font-semibold">{edu.degree}</p>
+                                    <p className="font-semibold text-primary/90">{edu.degree}</p>
                                     <p className="text-sm text-muted-foreground">{edu.period}</p>
                                 </div>
                             </div>
@@ -165,9 +171,9 @@ export default function ProfilePage() {
         </div>
 
         <div className="space-y-8">
-            <Card className="shadow-lg rounded-2xl">
+            <Card className="shadow-lg rounded-2xl glass-effect">
                 <CardHeader>
-                    <CardTitle className="text-2xl">Skills</CardTitle>
+                    <CardTitle className="text-2xl font-bold">Skills & Expertise</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <div className="flex flex-wrap gap-2">
@@ -177,6 +183,7 @@ export default function ProfilePage() {
                     </div>
                 </CardContent>
             </Card>
+            <ActivityFeed />
         </div>
       </div>
     </div>
