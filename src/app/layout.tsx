@@ -39,6 +39,9 @@ export default function RootLayout({
                   <span className="">Persona</span>
                 </Link>
                 <div className="flex items-center gap-4 ml-auto">
+                  <Link href="/" className="text-sm font-medium hover:underline underline-offset-4">
+                    Home
+                  </Link>
                   <Link href="/contact" className="text-sm font-medium hover:underline underline-offset-4">
                     Contact
                   </Link>
