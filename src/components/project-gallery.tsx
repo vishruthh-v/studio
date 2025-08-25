@@ -62,7 +62,7 @@ export function ProjectGallery() {
           {projects.map((project) => (
             <CarouselItem key={project.id} className="md:basis-1/2 lg:basis-1/3">
               <div className="p-1">
-                <Card className="overflow-hidden group shadow-lg rounded-2xl glass-effect h-full flex flex-col">
+                <Card className="overflow-hidden group shadow-lg rounded-2xl glass-effect h-full flex flex-col transition-all duration-300 hover:shadow-2xl hover:border-primary/20">
                   <CardContent className="p-0 flex flex-col flex-grow">
                     <div className="relative h-56">
                        <Image

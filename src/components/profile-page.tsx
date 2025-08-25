@@ -72,7 +72,7 @@ export default function ProfilePage() {
 
   return (
     <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 md:px-6">
-      <Card className="overflow-hidden shadow-xl rounded-2xl glass-effect">
+      <Card className="overflow-hidden shadow-xl rounded-2xl glass-effect transition-all duration-300 hover:shadow-2xl hover:border-primary/20">
         <div className="relative">
           <Image
             src="https://placehold.co/1600x400.png"
@@ -124,7 +124,7 @@ export default function ProfilePage() {
 
       <div className="grid md:grid-cols-3 gap-8">
         <div className="md:col-span-2 space-y-8">
-            <Card className="shadow-lg rounded-2xl glass-effect">
+            <Card className="shadow-lg rounded-2xl glass-effect transition-all duration-300 hover:shadow-2xl hover:border-primary/20">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-3 text-2xl font-bold"><Briefcase className="w-7 h-7" /> Professional Experience</CardTitle>
                 </CardHeader>
@@ -147,7 +147,7 @@ export default function ProfilePage() {
                 </CardContent>
             </Card>
 
-            <Card className="shadow-lg rounded-2xl glass-effect">
+            <Card className="shadow-lg rounded-2xl glass-effect transition-all duration-300 hover:shadow-2xl hover:border-primary/20">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-3 text-2xl font-bold"><GraduationCap className="w-7 h-7" /> Education</CardTitle>
                 </CardHeader>
@@ -171,7 +171,7 @@ export default function ProfilePage() {
         </div>
 
         <div className="space-y-8">
-            <Card className="shadow-lg rounded-2xl glass-effect">
+            <Card className="shadow-lg rounded-2xl glass-effect transition-all duration-300 hover:shadow-2xl hover:border-primary/20">
                 <CardHeader>
                     <CardTitle className="text-2xl font-bold">Skills & Expertise</CardTitle>
                 </CardHeader>
