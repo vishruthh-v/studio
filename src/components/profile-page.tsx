@@ -6,12 +6,10 @@ import type { UserProfile } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Edit, Share2 } from "lucide-react";
+import { Edit, Share2, Download } from "lucide-react";
 import { EditProfileSheet } from "@/components/edit-profile-sheet";
-import { ActivityFeed } from "@/components/activity-feed";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
-import { ProjectGallery } from "@/components/project-gallery";
 
 const initialProfile: UserProfile = {
   name: "Alex Doe",
@@ -31,6 +29,15 @@ export default function ProfilePage() {
       description: "Profile URL has been copied to your clipboard.",
     });
   };
+
+  const handleDownloadResume = () => {
+    // In a real application, you would link to your actual resume file.
+    // For this example, we'll just show a toast.
+    toast({
+        title: "Resume Download",
+        description: "Your resume would start downloading now.",
+    });
+  }
 
   return (
     <div className="mx-auto grid w-full max-w-5xl gap-12">
@@ -72,13 +79,13 @@ export default function ProfilePage() {
               <Button variant="outline" onClick={handleShare}>
                 <Share2 className="mr-2 h-4 w-4" /> Share
               </Button>
+              <Button variant="outline" onClick={handleDownloadResume}>
+                <Download className="mr-2 h-4 w-4" /> Download Resume
+              </Button>
             </div>
           </div>
         </CardContent>
       </Card>
-      
-      <ProjectGallery />
-      <ActivityFeed />
     </div>
   );
 }
