@@ -1,15 +1,23 @@
 
 import * as admin from 'firebase-admin';
+import { applicationDefault } from 'firebase-admin/app';
 
-if (!admin.apps.length) {
-  try {
-    admin.initializeApp();
-  } catch (error) {
-    console.error('Firebase admin initialization error', error);
+const getDb = () => {
+  if (!admin.apps.length) {
+    admin.initializeApp({
+      credential: applicationDefault(),
+    });
   }
-}
+  return admin.firestore();
+};
 
-const auth = admin.auth();
-const db = admin.firestore();
+const getAuth = () => {
+  if (!admin.apps.length) {
+    admin.initializeApp({
+      credential: applicationDefault(),
+    });
+  }
+  return admin.auth();
+};
 
-export { auth, db };
+export { getAuth, getDb };

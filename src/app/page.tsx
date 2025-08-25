@@ -1,11 +1,12 @@
 
 import { redirect } from "next/navigation";
-import { auth, db } from "@/lib/firebase-admin"; // Using admin SDK for server-side auth
+import { getAuth, getDb } from "@/lib/firebase-admin"; // Using admin SDK for server-side auth
 import { cookies } from "next/headers";
 import ProfilePage from "@/components/profile-page";
 import type { UserProfile } from "@/lib/types";
 
 async function getProfile(uid: string): Promise<UserProfile | null> {
+    const db = getDb();
     const docRef = db.collection("users").doc(uid);
     const docSnap = await docRef.get();
     if (docSnap.exists) {
@@ -16,6 +17,7 @@ async function getProfile(uid: string): Promise<UserProfile | null> {
 
 export default async function Home() {
   const sessionCookie = cookies().get("session")?.value;
+  const auth = getAuth();
 
   if (!sessionCookie) {
     return redirect("/login");
@@ -27,6 +29,7 @@ export default async function Home() {
   } catch (error) {
     console.error("Session cookie verification failed:", error);
     // If verification fails, treat as logged out and redirect
+    cookies().delete("session");
     return redirect("/login");
   }
   

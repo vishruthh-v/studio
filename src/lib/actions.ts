@@ -5,7 +5,7 @@ import { suggestBio as suggestBioFlow } from "@/ai/flows/suggest-bio";
 import type { SuggestBioInput } from "@/ai/flows/suggest-bio";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { auth } from '@/lib/firebase-admin';
+import { getAuth } from '@/lib/firebase-admin';
 
 
 export async function suggestBio(input: SuggestBioInput) {
@@ -15,6 +15,7 @@ export async function suggestBio(input: SuggestBioInput) {
 }
 
 export async function createSession(idToken: string) {
+  const auth = getAuth();
   // Set session cookie
   const expiresIn = 60 * 60 * 24 * 5 * 1000; // 5 days
   const sessionCookie = await auth.createSessionCookie(idToken, { expiresIn });
@@ -23,11 +24,17 @@ export async function createSession(idToken: string) {
 
 
 export async function signOut() {
+  const auth = getAuth();
   const sessionCookie = cookies().get("session")?.value;
   if (sessionCookie) {
-    const decodedClaims = await auth.verifySessionCookie(sessionCookie).catch(() => null);
-    if (decodedClaims) {
-      await auth.revokeRefreshTokens(decodedClaims.sub);
+    try {
+      const decodedClaims = await auth.verifySessionCookie(sessionCookie);
+      if (decodedClaims) {
+        await auth.revokeRefreshTokens(decodedClaims.sub);
+      }
+    } catch (error) {
+      // Session cookie is invalid. No need to revoke tokens.
+      console.log("Could not revoke session cookie", error)
     }
   }
   cookies().delete('session');
