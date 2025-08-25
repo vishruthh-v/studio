@@ -1,5 +1,6 @@
 import { PersonaIcon } from "@/components/icons";
 import ProfilePage from "@/components/profile-page";
+import { ThemeToggleButton } from "@/components/theme-toggle-button";
 
 export default function Home() {
   return (
@@ -10,6 +11,9 @@ export default function Home() {
               <PersonaIcon className="h-6 w-6" />
               <span className="">Persona</span>
             </a>
+            <div className="ml-auto">
+              <ThemeToggleButton />
+            </div>
         </nav>
       </header>
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
