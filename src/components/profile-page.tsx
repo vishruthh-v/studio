@@ -80,11 +80,11 @@ export default function ProfilePage() {
             width={1600}
             height={400}
             className="w-full h-48 md:h-64 object-cover"
-            data-ai-hint="mountain landscape"
+            data-ai-hint="throne room"
           />
           <div className="absolute top-24 md:top-40 left-6 md:left-10">
             <Avatar className="h-24 w-24 md:h-32 md:w-32 border-4 border-background">
-              <AvatarImage src={profile.avatarUrl} alt={profile.name} data-ai-hint="man outdoors" />
+              <AvatarImage src={profile.avatarUrl} alt={profile.name} data-ai-hint="man portrait" />
               <AvatarFallback>{profile.name.substring(0, 2)}</AvatarFallback>
             </Avatar>
           </div>
@@ -202,5 +202,3 @@ export default function ProfilePage() {
     </div>
   );
 }
-
-    
