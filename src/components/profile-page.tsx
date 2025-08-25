@@ -5,11 +5,13 @@ import { useState } from "react";
 import type { UserProfile } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Edit, Share2 } from "lucide-react";
 import { EditProfileSheet } from "@/components/edit-profile-sheet";
 import { ActivityFeed } from "@/components/activity-feed";
 import { useToast } from "@/hooks/use-toast";
+import Image from "next/image";
+import { ProjectGallery } from "@/components/project-gallery";
 
 const initialProfile: UserProfile = {
   name: "Alex Doe",
@@ -31,36 +33,51 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="mx-auto grid w-full max-w-4xl gap-8">
-      <Card className="overflow-hidden shadow-sm">
-        <CardContent className="p-6">
-          <div className="flex flex-col items-start gap-6 sm:flex-row">
-            <Avatar className="h-24 w-24 border sm:h-32 sm:w-32">
+    <div className="mx-auto grid w-full max-w-5xl gap-12">
+      <Card className="overflow-hidden shadow-xl rounded-2xl">
+        <div className="relative">
+          <Image
+            src="https://placehold.co/1200x400.png"
+            alt="Cover image"
+            width={1200}
+            height={400}
+            className="w-full h-48 object-cover"
+            data-ai-hint="abstract background"
+          />
+          <div className="absolute top-24 left-10">
+            <Avatar className="h-32 w-32 border-4 border-background">
               <AvatarImage src={profile.avatarUrl} alt={profile.name} data-ai-hint="profile picture" />
               <AvatarFallback>{profile.name.charAt(0)}</AvatarFallback>
             </Avatar>
-            <div className="flex-1">
-              <h1 className="text-2xl font-bold sm:text-3xl">{profile.name}</h1>
-              <p className="mt-2 text-muted-foreground">{profile.bio}</p>
-              <div className="mt-4 flex gap-2">
-                <EditProfileSheet
-                  profile={profile}
-                  onProfileUpdate={setProfile}
-                  open={isSheetOpen}
-                  onOpenChange={setIsSheetOpen}
-                >
-                  <Button>
-                    <Edit className="mr-2 h-4 w-4" /> Edit Profile
-                  </Button>
-                </EditProfileSheet>
-                <Button variant="outline" onClick={handleShare}>
-                  <Share2 className="mr-2 h-4 w-4" /> Share
+          </div>
+        </div>
+        
+        <CardContent className="pt-20 p-8">
+          <div className="flex justify-between items-start">
+            <div>
+              <h1 className="text-3xl font-bold">{profile.name}</h1>
+              <p className="mt-2 text-muted-foreground max-w-lg">{profile.bio}</p>
+            </div>
+            <div className="flex gap-2">
+              <EditProfileSheet
+                profile={profile}
+                onProfileUpdate={setProfile}
+                open={isSheetOpen}
+                onOpenChange={setIsSheetOpen}
+              >
+                <Button>
+                  <Edit className="mr-2 h-4 w-4" /> Edit Profile
                 </Button>
-              </div>
+              </EditProfileSheet>
+              <Button variant="outline" onClick={handleShare}>
+                <Share2 className="mr-2 h-4 w-4" /> Share
+              </Button>
             </div>
           </div>
         </CardContent>
       </Card>
+      
+      <ProjectGallery />
       <ActivityFeed />
     </div>
   );
