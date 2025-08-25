@@ -35,6 +35,9 @@ export default function RootLayout({
                   <Link href="/" className="text-sm font-medium hover:underline underline-offset-4">
                     Home
                   </Link>
+                  <Link href="/projects" className="text-sm font-medium hover:underline underline-offset-4">
+                    Projects
+                  </Link>
                   <Link href="/contact" className="text-sm font-medium hover:underline underline-offset-4">
                     Contact
                   </Link>
