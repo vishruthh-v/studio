@@ -70,7 +70,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 md:px-6">
+    <div className="grid w-full gap-8 p-4 md:p-8">
       <Card className="overflow-hidden shadow-xl rounded-2xl glass-effect transition-all duration-300 hover:shadow-2xl hover:border-primary/20">
         <div className="relative">
           <Image
