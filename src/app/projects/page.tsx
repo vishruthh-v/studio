@@ -83,12 +83,7 @@ export default function ProjectsPage() {
                 <CardDescription>{project.description}</CardDescription>
               </CardHeader>
               <CardContent className="flex-grow" />
-              <CardFooter className="flex justify-between">
-                <Button asChild>
-                  <Link href={project.liveUrl}>
-                    Live Demo <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
+              <CardFooter className="flex justify-start">
                 <Button variant="outline" asChild>
                   <Link href={project.githubUrl}>
                     <Github className="mr-2 h-4 w-4" /> GitHub
