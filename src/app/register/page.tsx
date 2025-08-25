@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { UserPlus } from "lucide-react";
 import { auth, db } from "@/lib/firebase";
-import { createUserWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, sendEmailVerification } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import Link from 'next/link';
@@ -41,42 +41,37 @@ export default function RegisterPage() {
       const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
       const user = userCredential.user;
 
-      // Create a document in Firestore for the new user
+      await sendEmailVerification(user);
+
       await setDoc(doc(db, "users", user.uid), {
         name: data.name,
         email: data.email,
-        bio: "UI/UX Designer & Frontend Developer. Passionate about creating beautiful, functional, and user-centered digital experiences. Let's connect!",
+        bio: "Aspiring software engineer and lifelong learner, passionate about building innovative solutions and exploring the endless possibilities of code. Let's create something amazing together!",
         avatarUrl: "https://placehold.co/128x128.png",
-        skills: ["UI/UX Design", "Figma", "React", "Next.js", "Tailwind CSS", "TypeScript", "Prototyping", "User Research"],
+        skills: ["Software Engineering", "Next.js", "React", "TypeScript", "Node.js", "Firebase", "Problem Solving", "UI/UX Design"],
         experience: [
             {
-                role: "Senior UI/UX Designer",
-                company: "Tech Solutions Inc.",
-                period: "2020 - Present",
-                description: "Led the design of a new flagship product, resulting in a 25% increase in user engagement. Collaborated with cross-functional teams to deliver high-quality design solutions."
-            },
-            {
-                role: "Frontend Developer",
-                company: "Innovate Co.",
-                period: "2018 - 2020",
-                description: "Developed and maintained responsive websites and web applications using modern frontend technologies."
+                role: "Software Engineer Intern",
+                company: "Future Tech",
+                period: "2023 - Present",
+                description: "Developing and maintaining web applications using modern technologies. Contributed to a project that improved backend efficiency by 15%."
             }
         ],
         education: [
             {
-                institution: "University of Design",
-                degree: "Master of Arts in Interaction Design",
-                period: "2016 - 2018"
-            },
-            {
-                institution: "State University",
+                institution: "University of Technology",
                 degree: "Bachelor of Science in Computer Science",
-                period: "2012 - 2016"
+                period: "2021 - 2025"
             }
         ]
       });
 
-      router.push("/");
+      toast({
+        title: "Registration Successful",
+        description: "A verification email has been sent to your inbox. Please verify your email to continue.",
+      });
+
+      router.push("/verify-email");
     } catch (error) {
       console.error("Failed to register:", error);
       toast({
@@ -94,7 +89,7 @@ export default function RegisterPage() {
           <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit mb-4">
             <UserPlus className="h-8 w-8 text-primary" />
           </div>
-          <CardTitle className="text-2xl">Create an Account</CardTitle>
+          <CardTitle className="text-2xl font-bold">Create an Account</CardTitle>
           <CardDescription>Enter your details to get started.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -146,7 +141,7 @@ export default function RegisterPage() {
           </Form>
            <p className="mt-4 text-center text-sm text-muted-foreground">
             Already have an account?{' '}
-            <Link href="/login" className="text-primary hover:underline">
+            <Link href="/login" className="text-primary hover:underline font-semibold">
               Sign In
             </Link>
           </p>
