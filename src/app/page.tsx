@@ -24,9 +24,9 @@ export default function Home() {
   if (!isClient || !isAuthenticated) {
     return (
       <main className="flex flex-1 flex-col">
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 md:px-6">
-          <Skeleton className="h-80 w-full rounded-2xl" />
-          <Skeleton className="h-96 w-full rounded-2xl" />
+        <div className="mx-auto grid w-full gap-12">
+          <Skeleton className="h-80 w-full rounded-none" />
+          <Skeleton className="h-96 w-full rounded-none" />
           <div className="grid md:grid-cols-3 gap-8">
             <div className="md:col-span-2 space-y-8">
               <Skeleton className="h-64 w-full rounded-2xl" />

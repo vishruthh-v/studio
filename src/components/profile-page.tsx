@@ -70,8 +70,8 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="grid w-full gap-8 p-4 md:p-8">
-      <Card className="overflow-hidden shadow-xl rounded-2xl glass-effect transition-all duration-300 hover:shadow-2xl hover:border-primary/20">
+    <div className="grid w-full gap-8">
+      <Card className="overflow-hidden shadow-xl rounded-none glass-effect transition-all duration-300 hover:shadow-2xl hover:border-primary/20">
         <div className="relative">
           <Image
             src="https://placehold.co/1600x400.png"
@@ -117,7 +117,7 @@ export default function ProfilePage() {
         </CardContent>
       </Card>
 
-      <div className="grid md:grid-cols-3 gap-8">
+      <div className="grid md:grid-cols-3 gap-8 px-4 md:px-8">
         <div className="md:col-span-2 space-y-8">
             <Card className="shadow-lg rounded-2xl glass-effect transition-all duration-300 hover:shadow-2xl hover:border-primary/20">
                 <CardHeader>
